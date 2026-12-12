@@ -11,6 +11,13 @@
       "description": "The historical Spark v4 reader must retain its original codec.",
       "matchDepNames": ["spark-dsh-session-v0"],
       "enabled": false
+    },
+    {
+      "description": "Update the Vite+ CLI and its Vite alias together at the same release, with the pnpm lockfile.",
+      "matchManagers": ["npm"],
+      "matchFileNames": ["pnpm-workspace.yaml"],
+      "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
+      "enabled": false
     }
   ]
 }
