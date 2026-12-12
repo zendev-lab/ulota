@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, symlink } from "node:fs/promises";
 import net from "node:net";
 import { join } from "node:path";
@@ -38,6 +39,7 @@ async function call(broker: SpawnAdapterBroker, request: Record<string, unknown>
     let response = Buffer.alloc(0);
     socket.once("error", reject);
     socket.on("data", (chunk) => {
+      assert.ok(Buffer.isBuffer(chunk), "expected a binary broker response");
       response = Buffer.concat([response, chunk]);
     });
     socket.once("end", () => {
