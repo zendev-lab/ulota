@@ -85,7 +85,7 @@ test("source process records the single-daemon execution isolation baseline", as
   assert.ok(["darwin", "linux"].includes(report.environment.platform));
   assert.ok(report.environment.release.length > 0);
   assert.ok(report.environment.arch.length > 0);
-  assert.match(report.environment.node, /^v24\./u);
+  assert.equal(report.environment.node, process.version);
   assert.match(report.environment.commit, /^[0-9a-f]{40}$/u);
   assert.equal(typeof report.environment.sourceTreeDirty, "boolean");
   assert.equal(report.environment.schedulerConcurrency, 2);
@@ -200,6 +200,10 @@ test("report schema rejects missing fields, missing environment metadata, and il
   const missingEnvironment = structuredClone(valid);
   delete (missingEnvironment.environment as Record<string, unknown>).commit;
   assertSchemaRejected(validate, missingEnvironment, "missing environment commit");
+
+  const malformedNodeVersion = structuredClone(valid);
+  (malformedNodeVersion.environment as Record<string, unknown>).node = "v26";
+  assertSchemaRejected(validate, malformedNodeVersion, "malformed Node.js version");
 
   const illegalUnits = structuredClone(valid);
   (
