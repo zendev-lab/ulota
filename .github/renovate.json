@@ -1,15 +1,36 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>zrr1999/renovate-config"],
+  "extends": [
+    "github>zrr1999/renovate-config"
+  ],
   "packageRules": [
     {
       "description": "Keep the DSH package family on the validated session persistence contract.",
-      "matchPackageNames": ["@deepseek-ai/dsh", "@deepseek-ai/dsh-*"],
+      "matchPackageNames": [
+        "@deepseek-ai/dsh",
+        "@deepseek-ai/dsh-*"
+      ],
       "allowedVersions": "0.2.0-rc.1"
     },
     {
       "description": "The historical Spark v4 reader must retain its original codec.",
-      "matchDepNames": ["spark-dsh-session-v0"],
+      "matchDepNames": [
+        "spark-dsh-session-v0"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Update the Vite+ CLI and its Vite alias together at the same release, with the pnpm lockfile.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchFileNames": [
+        "pnpm-workspace.yaml"
+      ],
+      "matchPackageNames": [
+        "vite-plus",
+        "@voidzero-dev/vite-plus-core"
+      ],
       "enabled": false
     }
   ]
