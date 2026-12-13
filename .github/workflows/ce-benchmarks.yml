@@ -1,28 +1,13 @@
-name: "CI - Benchmarks"
-
+name: CE - Benchmarks
 on:
-  # CodSpeed needs successful default-branch runs as PR comparison baselines.
-  push:
-    branches:
-      - main
-  pull_request:
-    paths-ignore:
-      - "**/*.md"
-      - "apps/spark-docs/**"
-  merge_group:
-    types:
-      - checks_requested
   schedule:
-    - cron: "17 3 * * *"
+    - cron: 17 3 * * *
   workflow_dispatch:
-
-concurrency:
-  group: ci-benchmarks-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: true
-
 permissions:
   contents: read
-
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   select-walltime:
     name: Select I/O Benchmarks
@@ -36,8 +21,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -47,7 +32,9 @@ jobs:
         run: node --experimental-strip-types scripts/select-benchmark-files.mts
         env:
           BENCHMARK_ALL: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
-          BENCHMARK_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before || '' }}
+          BENCHMARK_BASE_SHA:
+            ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before
+            || '' }}
           BENCHMARK_LANE: walltime
 
   cpu-benchmarks:
@@ -59,8 +46,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -69,7 +56,9 @@ jobs:
         id: select
         run: node --experimental-strip-types scripts/select-benchmark-files.mts
         env:
-          BENCHMARK_ALL: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+          BENCHMARK_ALL:
+            ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name ==
+            'workflow_dispatch' }}
           BENCHMARK_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || '' }}
           BENCHMARK_LANE: simulation
       - name: Run CodSpeed benchmarks
@@ -84,8 +73,8 @@ jobs:
 
   io-benchmarks:
     name: I/O Benchmarks
-    needs: select-walltime
-    if: needs.select-walltime.outputs.has_benchmarks == 'true'
+    needs:
+      - select-walltime
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -102,7 +91,7 @@ jobs:
             exit 1
           fi
           printf 'spec=node@%s\n' "$version" >> "$GITHUB_OUTPUT"
-      - uses: pnpm/setup@fa36a5ef7dcdefc3a7cb25655c122e00cf6e636e # v3.1.2
+      - uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
         with:
           runtime: ${{ steps.node-runtime.outputs.spec }}
           cache: true
@@ -116,3 +105,4 @@ jobs:
         env:
           BENCHMARK_LANE: walltime
           SPARK_BENCHMARK_FILES: ${{ needs.select-walltime.outputs.files }}
+    if: needs.select-walltime.outputs.has_benchmarks == 'true'

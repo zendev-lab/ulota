@@ -478,7 +478,7 @@ describe("Session page owner state", () => {
     await expect.element(screen.getByRole("button", { name: "停止" })).not.toBeInTheDocument();
     await expect.element(screen.getByRole("button", { name: "重试" })).not.toBeInTheDocument();
     await screen.getByText("对话设置", { exact: true }).click();
-    const thinking = screen.getByRole("combobox", { name: "思考级别" });
+    const thinking = screen.getByRole("button", { name: "思考级别" });
     await expect.element(thinking).toHaveClass(/ui-select-trigger/u);
     await expect.element(thinking).toMatchTextContent("高");
     expect(mocks.webRpc.mock.calls.some(([method]) => method === "session.thinking.set")).toBe(
