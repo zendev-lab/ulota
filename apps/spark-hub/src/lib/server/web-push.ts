@@ -1,5 +1,10 @@
 import type { DatabaseSync } from "node:sqlite";
-import webPush, { type PushSubscription, type RequestOptions } from "web-push";
+import {
+  sendNotification,
+  setVapidDetails,
+  type PushSubscription,
+  type RequestOptions,
+} from "web-push";
 import {
   cursorFromEvent,
   latestEventCursor,
@@ -210,9 +215,8 @@ export function startWebPushEventDispatcher(input: {
 }
 
 function defaultWebPushSender(config: WebPushConfig): WebPushSender {
-  webPush.setVapidDetails(config.subject, config.publicKey, config.privateKey);
-  return (subscription, payload, options) =>
-    webPush.sendNotification(subscription, payload, options);
+  setVapidDetails(config.subject, config.publicKey, config.privateKey);
+  return (subscription, payload, options) => sendNotification(subscription, payload, options);
 }
 
 function isPushSubscription(value: unknown): value is PushSubscription {
