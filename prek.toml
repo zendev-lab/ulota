@@ -52,10 +52,11 @@ hooks = [{ id = "typos", args = ["--force-exclude"], stages = ["pre-commit"] }]
 
 [[repos]]
 repo = "https://github.com/python-jsonschema/check-jsonschema"
-rev = "0494aa7fa1314e98913a41227d8f0a515b2c1049"  # frozen: 0.38.2
+rev = "0.39.0"
 hooks = [
   { id = "check-jsonschema", name = "Validate architecture inventory", args = ["--schemafile", "architecture/packages.schema.json", "architecture/packages.json"], files = "^architecture/packages(?:\\.schema)?\\.json$", pass_filenames = false, stages = ["pre-commit"] },
   { id = "check-metaschema", name = "Validate architecture schema", files = "^architecture/packages\\.schema\\.json$", stages = ["pre-commit"] },
+  { id = "check-jsonschema", alias = "renovate-schema", name = "Renovate configuration schema", files = "^\\.github/renovate\\.json$", stages = ["pre-commit"], args = ["--builtin-schema", "vendor.renovate"] },
 ]
 
 [[repos]]
@@ -77,13 +78,6 @@ hooks = [
 repo = "https://github.com/gitleaks/gitleaks"
 rev = "v8.30.1"
 hooks = [{ id = "gitleaks", args = ["--redact"], stages = ["pre-commit"] }]
-
-[[repos]]
-repo = "https://github.com/python-jsonschema/check-jsonschema"
-rev = "0.39.0"
-hooks = [
-  { id = "check-jsonschema", alias = "renovate-schema", name = "Renovate configuration schema", files = "^\\.github/renovate\\.json$", stages = ["pre-commit"], args = ["--builtin-schema", "vendor.renovate"] },
-]
 
 [[repos]]
 repo = "https://github.com/shellcheck-py/shellcheck-py"
