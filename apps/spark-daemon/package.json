@@ -18,18 +18,19 @@
   },
   "scripts": {
     "build": "node scripts/build-cli.mjs",
-    "check": "vp check --no-fmt --no-lint . && vp test run",
+    "check": "pnpm run typecheck && pnpm run test",
     "cli": "pnpm run build && node dist/cli.js",
     "prepack": "pnpm run build",
     "test": "vp test run",
+    "typecheck": "vp check --no-fmt --no-lint .",
     "start": "pnpm run build && node dist/cli.js start",
     "doctor": "pnpm run build && node dist/cli.js doctor",
     "test:mutation": "stryker run"
   },
   "dependencies": {
-    "@ast-grep/napi": "^0.45.0",
+    "@ast-grep/napi": "^0.51.0",
     "@core-workspace/infoflow-sdk-nodejs": "2026.6.12-beta.1",
-    "@deepseek-ai/cordis": "4.0.4",
+    "@deepseek-ai/cordis": "4.0.5",
     "@deepseek-ai/dsh-agent": "catalog:dsh",
     "@deepseek-ai/dsh-agent-loop": "catalog:dsh",
     "@deepseek-ai/dsh-attachment": "catalog:dsh",
@@ -88,7 +89,7 @@
     "@zendev-lab/spark-tasks": "workspace:^",
     "@zendev-lab/spark-text-rendering": "workspace:^",
     "@zendev-lab/spark-workflows": "workspace:^",
-    "koffi": "3.1.1",
+    "koffi": "3.3.4",
     "sharp": "^0.35.3",
     "typebox": "catalog:",
     "ws": "catalog:"
