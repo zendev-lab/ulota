@@ -76,7 +76,8 @@
     "report:hygiene": "node scripts/report-hygiene.mjs",
     "prepare": "prek install",
     "check:source": "pnpm --filter @zendev-lab/spark-hub exec svelte-kit sync && pnpm --filter @zendev-lab/spark-web exec svelte-kit sync && pnpm --filter @zendev-lab/spark-docs exec astro sync && vp fmt . --check && vp lint --quiet --report-unused-disable-directives-severity error && pnpm run typecheck",
-    "test:coverage": "pnpm --filter @zendev-lab/spark-hub exec svelte-kit sync && pnpm --filter @zendev-lab/spark-web exec svelte-kit sync && node scripts/test-coverage.mjs"
+    "test:coverage": "pnpm --filter @zendev-lab/spark-hub exec svelte-kit sync && pnpm --filter @zendev-lab/spark-web exec svelte-kit sync && node scripts/test-coverage.mjs",
+    "experiment:strategy": "node --experimental-strip-types scripts/run-strategy-experiment.mts"
   },
   "dependencies": {
     "@zendev-lab/dsh-channel-transports": "workspace:^",
@@ -107,6 +108,7 @@
     "@zendev-lab/dsh-cue": "workspace:^",
     "@zendev-lab/spark-daemon": "workspace:*",
     "@zendev-lab/spark-daemon-client": "workspace:*",
+    "@zendev-lab/spark-files": "workspace:^",
     "@zendev-lab/spark-hub-storage-sqlite": "workspace:*",
     "@zendev-lab/spark-lens": "workspace:^",
     "@zendev-lab/spark-platform-node": "workspace:*",
