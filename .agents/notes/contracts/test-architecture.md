@@ -113,7 +113,7 @@ CSS, or documentation to prove that an implementation fragment exists.
 
 Repository policy belongs to dedicated static tools invoked by `pnpm run check:static`:
 
-- Jactionlint and Zizmor own GitHub Actions parsing and security analysis;
+- Arbitre (`jdx/arbitre`) and Zizmor own GitHub Actions parsing and security analysis;
 - ast-grep rejects process termination in shared library sources; Semgrep checks production TLS
   verification. Their isolated examples include both accepted and rejected programs;
 - rumdl, Vale, and Lychee check Markdown structure, project terminology, and local links;
@@ -137,9 +137,9 @@ state, build metadata, configuration round trips, and same-version update reject
 committed seed corpus and AddressSanitizer. Rust dependencies are checked by cargo-machete and
 cargo-deny advisories; license output is an inventory rather than a new license policy.
 
-Local workflow analysis is offline. The trusted default-branch workflow also runs strict online
-Jactionlint and retains the query report; skipped network queries are not successful audits. Zizmor
-remains because it still detects negated bot conditions that Jactionlint does not detect.
+Workflow linting in CI runs offline via `jdx/arbitre`. The trusted default-branch CE workflow also runs strict online
+Arbitre and retains the query report; skipped network queries are not successful audits. Zizmor
+remains because it still detects negated bot conditions alongside Arbitre.
 
 Do not add a repository-wide source, YAML, schema-string, prompt, or prose keyword scanner. If a
 maintained parser or analyzer owns the format, configure it. If the concern is product behavior,

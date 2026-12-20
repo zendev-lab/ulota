@@ -18,6 +18,11 @@
       "matchFileNames": ["pnpm-workspace.yaml"],
       "matchPackageNames": ["vite-plus", "@voidzero-dev/vite-plus-core"],
       "enabled": false
+    },
+    {
+      "description": "Allow trusted Pi kernel updates immediately.",
+      "matchPackageNames": ["@earendil-works/pi-ai", "@earendil-works/pi-tui"],
+      "minimumReleaseAge": null
     }
   ]
 }
