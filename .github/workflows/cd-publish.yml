@@ -297,7 +297,7 @@ jobs:
       - name: Stage draft GitHub Release
         if: steps.release.outputs.github_published != 'true'
         # This action owns idempotent draft staging and rejects unmatched asset patterns.
-        # jactionlint ignore=superfluous-actions
+        # arbitre ignore=superfluous-actions
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
           draft: true
@@ -460,7 +460,7 @@ jobs:
       - name: Publish GitHub Release after npm succeeds
         if: steps.release.outputs.github_published != 'true'
         # Complete the draft staged above only after registry publication succeeds.
-        # jactionlint ignore=superfluous-actions
+        # arbitre ignore=superfluous-actions
         uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
         with:
           draft: false
