@@ -7,6 +7,7 @@ extend-ignore-re = [
 
 [default.extend-words]
 agentic = "agentic"
+arbitre = "arbitre"
 earendil = "earendil"
 sherif = "sherif"
 spark-md = "spark-md"
@@ -15,8 +16,4 @@ unsupport = "unsupport"
 typebox = "typebox"
 
 [files]
-extend-exclude = [
-  ".spark/**",
-  "**/.pi-lens/**",
-  "packages/spark-i18n/src/paraglide/**"
-]
+extend-exclude = [".spark/**", "**/.pi-lens/**", "packages/spark-i18n/src/paraglide/**"]

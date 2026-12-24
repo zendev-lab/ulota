@@ -35,7 +35,7 @@
   "scripts": {
     "spark": "./apps/spark-cli/bin/spark",
     "check": "pnpm run check:static && pnpm run check:docs && pnpm run test:unit && pnpm run test:process:source",
-    "check:static": "pnpm --filter @zendev-lab/spark-hub exec svelte-kit sync && pnpm --filter @zendev-lab/spark-web exec svelte-kit sync && pnpm --filter @zendev-lab/spark-docs exec astro sync && node scripts/sync-workspace-versions.mjs && cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked -- -D warnings && pnpm exec prek run actionlint --all-files && pnpm exec prek run zizmor --all-files && pnpm run check:agent-knowledge && pnpm run check:cue-package && pnpm run check:architecture && pnpm run check:tool-surface && pnpm run check:boundaries && vp fmt . --check && vp lint --quiet --report-unused-disable-directives-severity error && pnpm run typecheck",
+    "check:static": "pnpm --filter @zendev-lab/spark-hub exec svelte-kit sync && pnpm --filter @zendev-lab/spark-web exec svelte-kit sync && pnpm --filter @zendev-lab/spark-docs exec astro sync && node scripts/sync-workspace-versions.mjs && cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked -- -D warnings && pnpm exec prek run --all-files --skip spark-source-check && pnpm run check:agent-knowledge && pnpm run check:cue-package && pnpm run check:architecture && pnpm run check:tool-surface && pnpm run check:boundaries && vp fmt . --check && vp lint --quiet --report-unused-disable-directives-severity error && pnpm run typecheck",
     "check:agent-knowledge": "node scripts/check-agent-knowledge.mjs",
     "check:cue-package": "node scripts/verify-cue-package.mjs",
     "check:architecture": "prek run check-jsonschema check-metaschema --files architecture/packages.json architecture/packages.schema.json architecture/health.schema.json && syncpack lint --config .syncpackrc.json --no-ansi && knip --strict --include unlisted --no-progress --no-config-hints && node scripts/check-architecture-ratchets.mjs && node scripts/check-architecture-governance.mjs --check",
@@ -43,7 +43,7 @@
     "check:tool-surface": "node --experimental-strip-types scripts/check-tool-surface.mts",
     "check:boundaries": "depcruise --config .dependency-cruiser.cjs apps packages test",
     "fix": "pnpm --filter @zendev-lab/spark-hub exec svelte-kit sync && pnpm --filter @zendev-lab/spark-web exec svelte-kit sync && pnpm --filter @zendev-lab/spark-docs exec astro sync && vp fmt . --write && vp lint --fix --quiet && pnpm run typecheck",
-    "typecheck": "pnpm --filter @zendev-lab/spark-hub run check && pnpm --filter @zendev-lab/spark-web run check && vp check --no-fmt --no-lint && pnpm --filter @zendev-lab/spark-daemon run check",
+    "typecheck": "pnpm --filter @zendev-lab/spark-hub run check && pnpm --filter @zendev-lab/spark-web run check && vp check --no-fmt --no-lint && pnpm --filter @zendev-lab/spark-daemon run typecheck",
     "test": "vp test run --config vitest.root.config.ts",
     "test:unit": "pnpm --filter @zendev-lab/spark-hub exec svelte-kit sync && pnpm --filter @zendev-lab/spark-web exec svelte-kit sync && vp test run --config vitest.root.config.ts && pnpm -r --workspace-concurrency=1 --if-present run test",
     "test:process:source": "pnpm --filter @zendev-lab/spark-hub run build && vp test run --config vitest.process.config.ts",
@@ -74,7 +74,9 @@
     "audit": "pnpm audit --registry=https://registry.npmjs.org/ --audit-level high",
     "report:architecture": "node scripts/check-architecture-governance.mjs --write",
     "report:hygiene": "node scripts/report-hygiene.mjs",
-    "prepare": "prek install"
+    "prepare": "prek install",
+    "check:source": "pnpm --filter @zendev-lab/spark-hub exec svelte-kit sync && pnpm --filter @zendev-lab/spark-web exec svelte-kit sync && pnpm --filter @zendev-lab/spark-docs exec astro sync && vp fmt . --check && vp lint --quiet --report-unused-disable-directives-severity error && pnpm run typecheck",
+    "test:coverage": "pnpm --filter @zendev-lab/spark-hub exec svelte-kit sync && pnpm --filter @zendev-lab/spark-web exec svelte-kit sync && node scripts/test-coverage.mjs"
   },
   "dependencies": {
     "@zendev-lab/dsh-channel-transports": "workspace:^",
@@ -97,10 +99,11 @@
     "@zendev-lab/spark-workflows": "workspace:^"
   },
   "devDependencies": {
-    "@codspeed/vitest-plugin": "5.7.1",
+    "@codspeed/vitest-plugin": "6.1.0",
     "@deepseek-ai/dsh-web": "catalog:dsh",
-    "@j178/prek": "0.5.2",
+    "@j178/prek": "0.5.7",
     "@types/node": "^24.13.3",
+    "@vitest/coverage-v8": "catalog:",
     "@zendev-lab/dsh-cue": "workspace:^",
     "@zendev-lab/spark-daemon": "workspace:*",
     "@zendev-lab/spark-daemon-client": "workspace:*",
@@ -112,7 +115,7 @@
     "esbuild": "^0.28.0",
     "jscpd": "^5.0.12",
     "knip": "^6.27.0",
-    "publint": "0.3.24",
+    "publint": "0.3.25",
     "syncpack": "15.3.3",
     "tsx": "^4.20.5",
     "typescript": "catalog:",
@@ -124,7 +127,7 @@
     "node": ">=24.0.0",
     "pnpm": ">=11 <13"
   },
-  "packageManager": "pnpm@12.6.0",
+  "packageManager": "pnpm@12.15.0",
   "sparkRelease": {
     "minimumUpdaterVersion": "0.5.0",
     "rollbackCompatibility": ">=0.5.0 <0.6.0",
